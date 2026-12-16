@@ -33,10 +33,17 @@
 <script>
   var q = new URLSearchParams(location.search);
   var code = (q.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  var group = (q.get("g") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
   var dl = "https://github.com/SagiNissim/pushapp-download/releases/latest";
-  var link = "intent://join?c=" + code + "#Intent;scheme=pushapp;package=app.pushapp;S.browser_fallback_url=" + encodeURIComponent(dl) + ";end";
-  if (!/android/i.test(navigator.userAgent)) link = "pushapp://join?c=" + code;
-  document.getElementById("open").href = code ? link : dl;
+  var param = group ? "g=" + group : "c=" + code;
+  var link = "intent://join?" + param + "#Intent;scheme=pushapp;package=app.pushapp;S.browser_fallback_url=" + encodeURIComponent(dl) + ";end";
+  if (!/android/i.test(navigator.userAgent)) link = "pushapp://join?" + param;
+  document.getElementById("open").href = (code || group) ? link : dl;
+  if (group) {
+    document.title = "Pushapp: הזמנה לקבוצה";
+    document.querySelector(".hero h1").textContent = "הוזמנת לקבוצה";
+    document.getElementById("who").textContent = "חבר מזמין אותך לקבוצת שכיבות סמיכה ב-Pushapp.";
+  }
 </script>
 </body>
 </html>
